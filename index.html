@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lyrics Update - Chilling lyrics Discover New Music</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #ec4899;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .dark-mode {
+            --light: #1f2937;
+            --dark: #f9fafb;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+        
+        .song-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .song-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .lyrics-container {
+            white-space: pre-line;
+            line-height: 1.8;
+        }
+        
+        .featured-song {
+            background: linear-gradient(135deg, #4f46e5 0%, #ec4899 100%);
+            color: white;
+        }
+        
+        .search-dropdown {
+            display: none;
+            position: absolute;
+            background-color: white;
+            width: 100%;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+            border-radius: 0 0 0.5rem 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .dark-mode .search-dropdown {
+            background-color: #374151;
+        }
+        
+        .search-dropdown.active {
+            display: block;
+        }
+        
+        .lyrics-page {
+            display: none;
+        }
+        
+        .lyrics-page.active {
+            display: block;
+        }
+    </style>
+    </head>
+<body>
+    <!-- Navigation -->
+    <nav class="bg-white dark:bg-gray-800 shadow-lg py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">LyricsUpdate</a>
+            
+            <div class="hidden md:flex space-x-8">
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium" data-page="home">Home</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium" data-page="latest">Latest Lyrics</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium" data-page="artists">Artists</a>
+                <a href="#" class="nav-link text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium" data-page="contact">Contact</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search songs or artists..." class="px-4 py-2 rounded-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <div id="search-dropdown" class="search-dropdown"></div>
+                </div>
+                <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700">
+                    <i class="fas fa-moon text-gray-700 dark:text-yellow-300"></i>
+                </button>
+                <button class="md:hidden text-gray-700 dark:text-gray-300" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden px-4 pt-2 pb-4 bg-white dark:bg-gray-800 md:hidden">
+            <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium nav-link" data-page="home">Home</a>
+            <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium nav-link" data-page="latest">Latest Lyrics</a>
+            <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium nav-link" data-page="artists">Artists</a>
+            <a href="#" class="block py-2 text-gray-700 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 font-medium nav-link" data-page="contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="lyrics-page active">
+        <!-- Hero Section -->
+        <section class="py-12 px-4">
+            <div class="container mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-gray-800 dark:text-white">Discover New Music Lyrics</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 mb-10 max-w-2xl mx-auto">Find the latest song lyrics, watch official videos, and explore music by genre and artist.</p>
+                
+                <div class="relative max-w-xl mx-auto">
+                    <input type="text" placeholder="Search for songs or artists..." class="w-full px-6 py-3 rounded-full border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <button class="absolute right-2 top-2 bg-indigo-600 text-white px-4 py-1 rounded-full hover:bg-indigo-700">Search</button>
+                </div>
+            </div>
+        </section>
+        <!-- Featured Song -->
+        <section class="px-4 py-8">
+            <div class="container mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Featured Song</h2>
+                <div class="featured-song rounded-2xl p-6 md:p-10 shadow-lg">
+                    <div class="flex flex-col md:flex-row items-center">
+                        <div class="mb-6 md:mb-0 md:mr-8 flex-shrink-0">
+                            <img src="https://picsum.photos/300/300?music" alt="Album Cover" class="rounded-2xl shadow-xl w-48 h-48 object-cover">
+                        </div>
+                        <div>
+                            <span class="bg-white text-indigo-600 text-sm font-bold px-3 py-1 rounded-full">New Release</span>
+                            <h3 class="text-3xl font-bold mt-4">Midnight City</h3>
+                            <p class="text-xl opacity-90 mt-2">The Echo Stones</p>
+                            <p class="mt-4 opacity-80">Released: June 15, 2023 | Genre: Indie Rock</p>
+                            <div class="mt-6 flex space-x-4">
+                                <button class="bg-white text-indigo-600 px-6 py-2 rounded-full font-bold hover:bg-gray-100">Read Lyrics</button>
+                                <a href="https://youtube.com" class="bg-red-600 text-white px-6 py-2 rounded-full font-bold hover:bg-red-700 flex items-center">
+                                    <i class="fab fa-youtube mr-2"></i> Watch Video
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Latest Updates -->
+        <section class="px-4 py-12">
+            <div class="container mx-auto">
+                <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Latest Lyrics Updates</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Song Card 1 -->
+                    <div class="song-card bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+                        <div class="relative">
+                            <img src="https://picsum.photos/400/200?music1" alt="Song cover" class="w-full h-48 object-cover">
+                            <div class="absolute top-4 right-4 bg-indigo-600 text-white text-xs font-bold px-2 py-1 rounded">New</div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">Electric Dreams</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Synthwave Collective</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Pop • June 12, 2023</span>
+                                <button class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm font-medium">View Lyrics</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Song Card 2 -->
+                    <div class="song-card bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+                        <img src="https://picsum.photos/400/200?music2" alt="Song cover" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">Ocean Eyes</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Billie Starling</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500 dark:text-gray-400">R&B • June 10, 2023</span>
+                                <button class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm font-medium">View Lyrics</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Song Card 3 -->
+                    <div class="song-card bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden">
+                        <img src="https://picsum.photos/400/200?music3" alt="Song cover" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">Neon Lights</h3>
+                            <p class="text-gray-600 dark:text-gray-300 mb-4">Cityscape</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-500 dark:text-gray-400">Electronic • June 8, 2023</span>
+                                <button class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm font-medium">View Lyrics</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10">
+                    <a href="#" class="inline-block bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700">View All Songs</a>
+                </div>
+            </div>
+        </section>
+    </div>
+      <!-- Lyrics Page -->
+    <div id="lyrics-page" class="lyrics-page">
+        <div class="container mx-auto px-4 py-8">
+            <button class="mb-6 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 flex items-center" id="back-button">
+                <i class="fas fa-arrow-left mr-2"></i> Back to all songs
+            </button>
+            
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden">
+                <div class="p-6 md:p-10">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold text-gray-800 dark:text-white" id="lyric-title">Midnight City</h2>
+                            <p class="text-xl text-gray-600 dark:text-gray-300 mt-2" id="lyric-artist">The Echo Stones</p>
+                            <div class="flex items-center mt-4">
+                                <span class="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm px-3 py-1 rounded-full mr-3" id="lyric-genre">Indie Rock</span>
+                                <span class="text-gray-500 dark:text-gray-400 text-sm" id="lyric-date">Released: June 15, 2023</span>
+                            </div>
+                        </div>
+                        <a href="#" class="mt-4 md:mt-0 bg-red-600 text-white px-6 py-3 rounded-full font-medium hover:bg-red-700 flex items-center" id="youtube-link">
+                            <i class="fab fa-youtube mr-2"></i> Watch on YouTube
+                        </a>
+                    </div>
+                    
+                    <div class="mt-10 lyrics-container text-gray-800 dark:text-gray-200 text-lg" id="lyrics-content">
+                        [Verse 1]
+                        The city sleeps, the night is deep
+                        The streets are ours alone to keep
+                        The neon signs, they blink and glow
+                        In this midnight world we know
+                        
+                        [Chorus]
+                        Oh, midnight city, hold us tight
+                        We're burning bright throughout the night
+                        Oh, midnight city, never sleep
+                        The secrets that you keep so deep
+                        
+                        [Verse 2]
+                        The rhythm moves beneath our feet
+                        The humming of the concrete street
+                        We lose ourselves in sound and light
+                        That carries us into the night
+                        
+                        [Chorus]
+                        Oh, midnight city, hold us tight
+                        We're burning bright throughout the night
+                        Oh, midnight city, never sleep
+                        The secrets that you keep so deep
+                        
+                        [Bridge]
+                        And when the morning light appears
+                        We'll disappear with fading cheers
+                        But we'll return when day is done
+                        To chase the moon and midnight sun
+                        
+                        [Outro]
+                        Midnight city, our haven, our home
+                        Never alone, never alone
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Latest Lyrics Page -->
+    <div id="latest-page" class="lyrics-page">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">All Lyrics</h2>
+            
+            <div class="flex flex-col md:flex-row justify-between items-start mb-6">
+                <div class="w-full md:w-1/3 mb-4 md:mb-0">
+                    <select class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">Filter by Genre</option>
+                        <option value="pop">Pop</option>
+                        <option value="rock">Rock</option>
+                        <option value="hiphop">Hip Hop</option>
+                        <option value="electronic">Electronic</option>
+                        <option value="r&b">R&B</option>
+                    </select>
+                </div>
+                
+                <div class="w-full md:w-1/3">
+                    <select class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        <option value="">Sort by Date</option>
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                    </select>
+                </div>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="all-songs-container">
+                <!-- Songs will be dynamically added here -->
+            </div>
+            
+            <div class="mt-10 flex justify-center">
+                <button class="bg-indigo-600 text-white px-6 py-2 rounded-full font-medium hover:bg-indigo-700">Load More</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="lyrics-page">
+        <div class="container mx-auto px-4 py-8">
+            <h2 class="text-2xl font-bold mb-6 text-gray-800 dark:text-white">Contact Us</h2>
+            
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 md:p-10">
+                <p class="text-gray-600 dark:text-gray-300 mb-6">Have questions, suggestions, or want to submit lyrics? Get in touch with us!</p>
+                
+                <form>
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 dark:text-gray-300 mb-2">Your Name</label>
+                        <input type="text" id="name" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="email" class="block text-gray-700 dark:text-gray-300 mb-2">Email Address</label>
+                        <input type="email" id="email" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label for="message" class="block text-gray-700 dark:text-gray-300 mb-2">Message</label>
+                        <textarea id="message" rows="5" class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+                    
+                    <button type="submit" class="bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 mt-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">LyricsUpdate</h3>
+                    <p class="text-gray-400">Your source for the latest song lyrics and music updates.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Latest Lyrics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Artists</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Connect With Us</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-instagram text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2023 LyricsUpdate. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample data for songs
+        const songs = [
+            {
+                id: 1,
+                title: "Midnight City",
+                artist: "The Echo Stones",
+                genre: "Indie Rock",
+                date: "June 15, 2023",
+                image: "https://picsum.photos/400/200?music",
+                youtube: "https://youtube.com",
+                lyrics: `[Verse 1]
+The city sleeps, the night is deep
+The streets are ours alone to keep
+The neon signs, they blink and glow
+In this midnight world we know
+
+[Chorus]
+Oh, midnight city, hold us tight
+We're burning bright throughout the night
+Oh, midnight city, never sleep
+The secrets that you keep so deep
+
+[Verse 2]
+The rhythm moves beneath our feet
+The humming of the concrete street
+We lose ourselves in sound and light
+That carries us into the night
+
+[Chorus]
+Oh, midnight city, hold us tight
+We're burning bright throughout the night
+Oh, midnight city, never sleep
+The secrets that you keep so deep
+
+[Bridge]
+And when the morning light appears
+We'll disappear with fading cheers
+But we'll return when day is done
+To chase the moon and midnight sun
+
+[Outro]
+Midnight city, our haven, our home
+Never alone, never alone`
+            },
+            {
+                id: 2,
+                title: "Electric Dreams",
+                artist: "Synthwave Collective",
+                genre: "Pop",
+                date: "June 12, 2023",
+                image: "https://picsum.photos/400/200?music1",
+                youtube: "https://youtube.com",
+                lyrics: `[Verse 1]
+Blue screens glowing in the dark
+We're making memories, leaving marks
+In digital worlds we come alive
+Where fantasies and truths collide
+
+[Chorus]
+These electric dreams, they carry me
+Through circuits and reality
+These electric dreams, they set me free
+In this digital ecstasy
+
+[Verse 2]
+Neon rivers, data streams
+Nothing's ever as it seems
+In the silence, hear the beat
+Of digital hearts that skip a heat
+
+[Chorus]
+These electric dreams, they carry me
+Through circuits and reality
+These electric dreams, they set me free
+In this digital ecstasy
+
+[Bridge]
+I close my eyes and I can see
+A world of possibility
+Where every thought becomes a sound
+In this virtual playground
+[Outro]
+Electric dreams, electric dreams
+Running through my mind, it seems
+Electric dreams, electric dreams`
+            },
+            {
+                id: 3,
+                title: "Ocean Eyes",
+                artist: "Billie Starling",
+                genre: "R&B",
+                date: "June 10, 2023",
+                image: "https://picsum.photos/400/200?music2",
+                youtube: "https://youtube.com",
+                lyrics: `[Verse 1]
+I first saw you 'cross a crowded room
+Your gaze hit me like a tidal wave of doom
+Those ocean eyes, so deep and blue
+I knew right then that I'd be lost in you
+
+[Chorus]
+Oh, your ocean eyes
+I'm sinking deep, no surprise
+Oh, your ocean eyes
+I can't escape this paradise
+
+[Verse 2]
+The current pulls me closer to your shore
+I'm drowning but I'm always wanting more
+Your riptide grin, your wave-like hair
+I'm caught up in your atmosphere
+
+[Chorus]
+Oh, your ocean eyes
+I'm sinking deep, no surprise
+Oh, your ocean eyes
+I can't escape this paradise
+
+[Bridge]
+They say don't fight the undertow
+But deeper into you I go
+I'll let your waters pull me down
+In your blue depths I'll surely drown
+
+[Outro]
+Ocean eyes, ocean eyes
+My shipwreck heart in you lies
+Ocean eyes, ocean eyes`
+            },
+            {
+                id: 4,
+                title: "Neon Lights",
+                artist: "Cityscape",
+                genre: "Electronic",
+                date: "June 8, 2023",
+                image: "https://picsum.photos/400/200?music3",
+                youtube: "https://youtube.com",
+                lyrics: `[Verse 1]
+Walking down the city streets
+To the artificial beats
+Neon signs in red and blue
+Painting dreams for me and you
+
+[Chorus]
+Under neon lights we dance
+Taking every given chance
+Under neon lights we're free
+In this electricity
+
+[Verse 2]
+Rain-kissed pavement shining bright
+Reflecting all the colored light
+We move as one, a single soul
+Letting the night take control
+
+[Chorus]
+Under neon lights we dance
+Taking every given chance
+Under neon lights we're free
+In this electricity
+
+[Bridge]
+The world outside just disappears
+With every rhythm in our ears
+This moment's all we'll ever need
+Planting a everlasting seed
+
+[Outro]
+Neon lights, neon lights
+Guiding us through endless nights
+Neon lights, neon lights`
+            }
+        ];
+
+        // DOM Elements
+        const themeToggle = document.getElementById('theme-toggle');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.lyrics-page');
+        const backButton = document.getElementById('back-button');
+        const searchInput = document.getElementById('search-input');
+        const searchDropdown = document.getElementById('search-dropdown');
+        const allSongsContainer = document.getElementById('all-songs-container');
+        
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+        
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Navigation
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = link.getAttribute('data-page');
+                showPage(`${page}-page`);
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Back Button
+        backButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('latest-page');
+        });
+        
+        // Show specific page
+        function showPage(pageId) {
+            pages.forEach(page => {
+                if (page.id === pageId) {
+                    page.classList.add('active');
+                } else {
+                    page.classList.remove('active');
+                }
+            });
+        }
+        // Initialize all songs on latest page
+        function renderAllSongs() {
+            allSongsContainer.innerHTML = '';
+            songs.forEach(song => {
+                const songElement = document.createElement('div');
+                songElement.className = 'song-card bg-white dark:bg-gray-800 rounded-xl shadow-md overflow-hidden';
+                songElement.innerHTML = `
+                    <img src="${song.image}" alt="${song.title}" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="font-bold text-xl mb-2 text-gray-800 dark:text-white">${song.title}</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">${song.artist}</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-500 dark:text-gray-400">${song.genre} • ${song.date}</span>
+                            <button class="view-lyrics text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 text-sm font-medium" data-id="${song.id}">View Lyrics</button>
+                        </div>
+                    </div>
+                `;
+                allSongsContainer.appendChild(songElement);
+            });
+            
+            // Add event listeners to view lyrics buttons
+            document.querySelectorAll('.view-lyrics').forEach(button => {
+                button.addEventListener('click', () => {
+                    const songId = button.getAttribute('data-id');
+                    const song = songs.find(s => s.id == songId);
+                    if (song) {
+                        showLyrics(song);
+                    }
+                });
+            });
+        }
+        
+        // Show lyrics for a song
+        function showLyrics(song) {
+            document.getElementById('lyric-title').textContent = song.title;
+            document.getElementById('lyric-artist').textContent = song.artist;
+            document.getElementById('lyric-genre').textContent = song.genre;
+            document.getElementById('lyric-date').textContent = `Released: ${song.date}`;
+            document.getElementById('youtube-link').setAttribute('href', song.youtube);
+            document.getElementById('lyrics-content').textContent = song.lyrics;
+            
+            showPage('lyrics-page');
+        }
+        
+        // Search functionality
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            if (query.length > 2) {
+                const results = songs.filter(song => 
+                    song.title.toLowerCase().includes(query) || 
+                    song.artist.toLowerCase().includes(query)
+                );
+                
+                displaySearchResults(results);
+            } else {
+                searchDropdown.classList.remove('active');
+                searchDropdown.innerHTML = '';
+            }
+        });
+        
+        // Display search results
+        function displaySearchResults(results) {
+            searchDropdown.innerHTML = '';
+            
+            if (results.length > 0) {
+                results.forEach(song => {
+                    const resultItem = document.createElement('a');
+                    resultItem.href = '#';
+                    resultItem.className = 'block p-3 border-b border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-600';
+                    resultItem.innerHTML = `
+                        <div class="font-medium text-gray-800 dark:text-white">${song.title}</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-300">${song.artist}</div>
+                    `;
+                    resultItem.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        showLyrics(song);
+                        searchInput.value = '';
+                        searchDropdown.classList.remove('active');
+                    });
+                    searchDropdown.appendChild(resultItem);
+                });
+                
+                searchDropdown.classList.add('active');
+            } else {
+                const noResults = document.createElement('div');
+                noResults.className = 'p-3 text-gray-500 dark:text-gray-400';
+                noResults.textContent = 'No songs found';
+                searchDropdown.appendChild(noResults);
+                searchDropdown.classList.add('active');
+            }
+        }
+        
+        // Close search dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!searchInput.contains(e.target) && !searchDropdown.contains(e.target)) {
+                searchDropdown.classList.remove('active');
+            }
+        });
+        
+        // Initialize the page
+        renderAllSongs();
+    </script>
+</body>
+</html>
